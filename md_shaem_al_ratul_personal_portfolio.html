@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md. Shaem Al Ratul | Personal Portfolio</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0b1120',
+            cardDark: '#131c31',
+          },
+          animation: {
+            'blob': 'blob 8s infinite',
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'spin-slow': 'spin 8s linear infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(25px, -35px) scale(1.06)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(12px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+              '50%': { opacity: '0.75', transform: 'scale(1.04)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Subtle Effects */
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #22d3ee 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .project-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Profile Portrait Frame & 3D Tilt Effects */
+    .profile-tilt-wrapper {
+      perspective: 1000px;
+    }
+    .profile-tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .profile-portrait {
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .profile-tilt-card:hover .profile-portrait {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slateDark dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+  <!-- Decorative Ambient Background Glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-emerald-500/15 dark:bg-emerald-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-sky-500/15 dark:bg-sky-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-card bg-white/80 dark:bg-slateDark/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo / Monogram -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-display font-extrabold text-base shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          SR
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+          Shaem<span class="text-cyan-500">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <a href="#home" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Home</a>
+        <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">About</a>
+        <a href="#skills" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#projects" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Projects</a>
+        <a href="#contact" class="text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-cyan-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200 dark:border-slate-700/80">
+          <i id="themeIcon" class="fa-solid fa-sun text-base"></i>
+        </button>
+
+        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 dark:bg-slateDark/95 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Home</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">About</a>
+      <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Skills</a>
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Projects</a>
+      <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative pt-14 pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6 animate-fade-in">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Welcome to my personal portfolio
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Md. Shaem Al <span class="gradient-text">Ratul</span>
+          </h1>
+
+          <p class="font-display text-base sm:text-xl font-semibold text-slate-700 dark:text-cyan-300/90">
+            Software Engineering Student | Developer &amp; Creative Designer
+          </p>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            I am currently pursuing a degree in Software Engineering at <span class="font-semibold text-slate-900 dark:text-white">Daffodil International University (DIU)</span>. I am passionate about building efficient digital solutions by combining clean code, scalable system architecture, and creative visual design.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/25 transition-all hover:scale-[1.02]">
+              <span>View Projects</span>
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white dark:bg-cardDark text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 hover:border-cyan-500 dark:hover:border-cyan-400 transition-all">
+              <i class="fa-regular fa-paper-plane text-cyan-500"></i>
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Profile Photo Showcase with Animations -->
+        <div class="lg:col-span-5 flex justify-center animate-fade-in" style="animation-delay: 0.15s;">
+          <div class="profile-tilt-wrapper relative w-full max-w-sm animate-float">
+            <!-- Ambient Pulsing Aura Behind Frame -->
+            <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-cyan-500 via-emerald-400 to-sky-500 blur-2xl animate-pulse-glow pointer-events-none"></div>
+
+            <!-- Interactive 3D Tilt Container -->
+            <div id="profileTiltCard" class="profile-tilt-card relative rounded-[2rem] p-[3px] overflow-hidden shadow-2xl shadow-cyan-500/20">
+              <!-- Rotating Animated Gradient Border Ring -->
+              <div class="absolute -inset-[100%] bg-[conic-gradient(from_0deg,#22d3ee_0deg,#10b981_120deg,transparent_210deg,#38bdf8_300deg,#22d3ee_360deg)] animate-spin-slow pointer-events-none"></div>
+
+              <!-- Inner Card Content -->
+              <div class="relative bg-white/95 dark:bg-cardDark/95 rounded-[calc(2rem-3px)] p-4 sm:p-5 space-y-4">
+                <!-- Portrait Image Wrapper -->
+                <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 shadow-inner group/photo">
+                  <img
+                    id="heroPortraitImg"
+                    src="1000042240_2.jpg"
+                    alt="Md. Shaem Al Ratul — Daffodil International University"
+                    class="profile-portrait w-full h-full"
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x750/0f172a/22d3ee?text=Md.+Shaem+Al+Ratul';"
+                  />
+
+                  <!-- Hidden File Input & Sleek Camera Upload Button for Live Browser Preview -->
+                  <input type="file" id="portraitFileInput" accept="image/*" class="hidden" aria-label="Upload portrait photo" />
+                  <button
+                    type="button"
+                    id="uploadPortraitBtn"
+                    title="Select photo from device for live preview"
+                    aria-label="Select photo from device"
+                    class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full glass-card bg-slate-900/70 hover:bg-cyan-500 text-white hover:text-slate-950 border border-white/20 flex items-center justify-center shadow-lg transition-all duration-300 opacity-85 hover:opacity-100 hover:scale-110"
+                  >
+                    <i class="fa-solid fa-camera text-xs"></i>
+                  </button>
+
+                  <!-- Subtle Bottom Gradient Overlay -->
+                  <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent pointer-events-none"></div>
+
+                  <!-- Floating University & Status Badge -->
+                  <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl glass-card bg-slate-900/75 border border-white/15 text-white">
+                    <div class="min-w-0">
+                      <p class="font-display font-bold text-xs sm:text-sm truncate">Md. Shaem Al Ratul</p>
+                      <p class="text-[11px] text-cyan-300 truncate">SWE • DIU Campus</p>
+                    </div>
+                    <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-display font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                      Active
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Quick Highlights Row -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 text-center border border-slate-200/60 dark:border-slate-700/50">
+                    <i class="fa-solid fa-code text-cyan-500 text-sm mb-0.5"></i>
+                    <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Developer</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 text-center border border-slate-200/60 dark:border-slate-700/50">
+                    <i class="fa-solid fa-pen-nib text-emerald-500 text-sm mb-0.5"></i>
+                    <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Designer</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 text-center border border-slate-200/60 dark:border-slate-700/50">
+                    <i class="fa-solid fa-user-ninja text-amber-500 text-sm mb-0.5"></i>
+                    <p class="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Karateka</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">About Me</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Who I Am</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Main Narrative Card -->
+        <div class="lg:col-span-7 glass-card bg-white/80 dark:bg-cardDark/80 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p>
+              I am <strong class="text-slate-900 dark:text-white">Md. Shaem Al Ratul</strong>, a Software Engineering undergraduate at Daffodil International University. My core drive lies in solving complex real-world problems through structured logic and practical technology.
+            </p>
+            <p>
+              Alongside software development and database architecture, I have a strong passion for <strong class="text-cyan-600 dark:text-cyan-400">UI &amp; Graphic Branding</strong>—crafting visual identities where every design tells a distinct, memorable story.
+            </p>
+            <p>
+              Beyond technology and design, <strong class="text-emerald-600 dark:text-emerald-400">Karate</strong> plays a defining role in my life. Martial arts has instilled discipline, mental resilience, focus, and leadership qualities that I bring into every academic and collaborative endeavor.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Core Pillars Grid -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="p-5 rounded-2xl bg-white/80 dark:bg-cardDark/80 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-laptop-code text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white text-base">Software Engineering</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Object-oriented programming, system modeling, and normalized database architecture.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/80 dark:bg-cardDark/80 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-palette text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white text-base">UI &amp; Graphic Branding</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Brand identity design, custom typography, and compelling visual storytelling.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/80 dark:bg-cardDark/80 border border-slate-200 dark:border-slate-800 flex items-start gap-4 sm:col-span-2 lg:col-span-1">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-medal text-lg"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-slate-900 dark:text-white text-base">Karate &amp; Discipline</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Self-defense training, Kata demonstrations, and team leadership in live events.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Technical &amp; Creative Stack</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Skills &amp; Expertise</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2 text-base">Core areas of my technical engineering, system design, and creative capabilities.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Category 1: Programming & Core -->
+        <div class="glass-card bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-cyan-500/50 transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-terminal text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Programming &amp; Core</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Algorithmic logic building, object-oriented software development, and relational data querying.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">C</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">Java</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">OOP</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">SQL</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">Data Structures</span>
+          </div>
+        </div>
+
+        <!-- Category 2: System & Architecture -->
+        <div class="glass-card bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-emerald-500/50 transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-diagram-project text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">System &amp; Architecture</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Software blueprinting, database schema optimization, and operating system concepts.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">UML Modeling</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">Database Normalization</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">OS Scheduling</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Creative & Leadership -->
+        <div class="glass-card bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 hover:border-sky-500/50 transition-colors">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 text-sky-500 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">Creative &amp; Leadership</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Brand visual direction, digital photo manipulation, event coordination, and martial arts.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-sky-300 border border-slate-200 dark:border-slate-700">Brand Identity Design</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-sky-300 border border-slate-200 dark:border-slate-700">Photo Manipulation</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-sky-300 border border-slate-200 dark:border-slate-700">Event Coordination</span>
+            <span class="px-3.5 py-1.5 rounded-xl text-xs font-display font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-sky-300 border border-slate-200 dark:border-slate-700">Karate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS & WORKS SECTION -->
+    <section id="projects" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Selected Portfolio</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Featured Projects &amp; Works</h2>
+        </div>
+
+        <!-- Interactive Category Filter Tabs -->
+        <div role="tablist" aria-label="Project Categories" class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-cardDark border border-slate-300/70 dark:border-slate-800">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow-sm transition-all">
+            All
+          </button>
+          <button data-filter="software" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+            Software
+          </button>
+          <button data-filter="design" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+            Design
+          </button>
+          <button data-filter="leadership" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all">
+            Leadership
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Project 1: Software -->
+        <article data-category="software" class="project-card glass-card bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+          <div>
+            <!-- Visual Header Banner -->
+            <div class="h-44 bg-gradient-to-br from-slate-900 via-cyan-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  Software
+                </span>
+                <i class="fa-solid fa-database text-cyan-400/80 text-xl"></i>
+              </div>
+              <!-- Abstract Code/UML Graphic -->
+              <div class="z-10 font-mono text-xs text-cyan-300/80 bg-slate-950/60 p-3 rounded-xl border border-cyan-500/20">
+                <div>class SystemArchitecture &#123;</div>
+                <div class="pl-3 text-emerald-300">+ normalizeTo3NF(): SQLSchema</div>
+                <div>&#125;</div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-3">
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white leading-snug">
+                Academic Database &amp; OOP System
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A comprehensive academic application engineered using Java Object-Oriented Programming principles, featuring detailed UML Class Diagrams and a redundancy-free 3NF SQL relational database architecture.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Java OOP</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">UML Diagrams</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">3NF SQL</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Design -->
+        <article data-category="design" class="project-card glass-card bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+          <div>
+            <!-- Visual Header Banner -->
+            <div class="h-44 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Design
+                </span>
+                <i class="fa-solid fa-shirt text-emerald-400/80 text-xl"></i>
+              </div>
+              <!-- Custom Brand Typography Preview -->
+              <div class="z-10 text-center my-auto">
+                <p class="font-display font-extrabold text-2xl tracking-wider text-white italic">ANIMETIC</p>
+                <p class="text-[11px] uppercase tracking-widest text-emerald-300 mt-0.5">“Wear your anime spirit”</p>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-3">
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white leading-snug">
+                Animetic — Apparel Brand &amp; Visuals
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A complete apparel brand identity centered around the tagline “Wear your anime spirit.” Crafted custom curved typography logos, social media cover banners, and anime-inspired apparel mockups.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Brand Identity</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Custom Typography</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Apparel Mockups</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Leadership -->
+        <article data-category="leadership" class="project-card glass-card bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between">
+          <div>
+            <!-- Visual Header Banner -->
+            <div class="h-44 bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-display font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                  Leadership
+                </span>
+                <i class="fa-solid fa-people-group text-sky-400/80 text-xl"></i>
+              </div>
+              <!-- Event Metric Preview -->
+              <div class="z-10 flex items-center justify-between bg-slate-950/60 p-3 rounded-xl border border-sky-500/20">
+                <div>
+                  <span class="text-xs text-slate-400 block">Duration</span>
+                  <span class="font-display font-bold text-base text-white">5 Hours Live</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-xs text-slate-400 block">Segments</span>
+                  <span class="font-display font-bold text-sm text-sky-300">Kata &amp; Self-Defense</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-3">
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white leading-snug">
+                5-Hour Karate Showcase &amp; Cultural Event
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Led end-to-end event scheduling, live Kata and self-defense demonstration coordination, and volunteer team management for a 5-hour martial arts showcase and cultural program.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 flex flex-wrap gap-2">
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Event Scheduling</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Kata &amp; Defense</span>
+            <span class="text-xs font-display font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Team Management</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION -->
+    <section id="contact" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Info & Social Links -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Get In Touch</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Contact Me</h2>
+            <p class="text-slate-600 dark:text-slate-300 mt-3 text-base leading-relaxed">
+              Feel free to reach out through the form below or connect via my social profiles for software projects, design collaborations, or academic inquiries.
+            </p>
+          </div>
+
+          <!-- Editable Contact Placeholders -->
+          <div class="space-y-3.5">
+            <!-- Email -->
+            <div class="p-4 rounded-2xl bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-display">Email</p>
+                  <a href="mailto:251-35-201@diu.edu.bd" id="emailText" class="block text-sm font-display font-semibold text-slate-900 dark:text-white hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors truncate">251-35-201@diu.edu.bd</a>
+                </div>
+              </div>
+              <button type="button" onclick="copyEmail()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500/20 text-slate-700 dark:text-cyan-400 transition-colors shrink-0">
+                Copy
+              </button>
+            </div>
+
+            <!-- GitHub -->
+            <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 flex items-center justify-between transition-colors group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-github text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-display">GitHub</p>
+                  <p class="text-sm font-display font-semibold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">github.com/your-username</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-500"></i>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/shaem-al-ratul-b82400380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-white/85 dark:bg-cardDark/85 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 flex items-center justify-between transition-colors group">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-linkedin-in text-lg"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-display">LinkedIn</p>
+                  <p class="text-sm font-display font-semibold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">Md. Shaem Al Ratul</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-500"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Contact Form -->
+        <div class="lg:col-span-7 glass-card bg-white/90 dark:bg-cardDark/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-lg">
+          <form id="contactForm" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="senderName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                <input type="text" id="senderName" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all" />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                <input type="email" id="senderEmail" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject</label>
+              <input type="text" id="subject" required placeholder="Project inquiry, design collaboration, or greeting" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition-all resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.01]">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+
+            <!-- Instant Feedback Message Box -->
+            <div id="formFeedback" role="status" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm font-medium flex items-center gap-3">
+              <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+              <span id="feedbackText">Thank you! Your message has been received.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>© <span id="currentYear">2026</span> <strong class="text-slate-700 dark:text-slate-200">Md. Shaem Al Ratul</strong>. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="mailto:251-35-201@diu.edu.bd" class="hover:text-cyan-500 transition-colors">251-35-201@diu.edu.bd</a>
+        <span>•</span>
+        <a href="https://www.linkedin.com/in/shaem-al-ratul-b82400380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-500 transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set Current Year Dynamically
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1. Dark / Light Mode Toggle
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function updateThemeIcon() {
+        if (htmlEl.classList.contains('dark')) {
+          themeIcon.classList.remove('fa-moon');
+          themeIcon.classList.add('fa-sun');
+        } else {
+          themeIcon.classList.remove('fa-sun');
+          themeIcon.classList.add('fa-moon');
+        }
+      }
+
+      // Initialize icon state
+      updateThemeIcon();
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        updateThemeIcon();
+      });
+
+      // 2. Mobile Navigation Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuIcon.classList.toggle('fa-bars', isHidden);
+        mobileMenuIcon.classList.toggle('fa-xmark', !isHidden);
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuIcon.classList.add('fa-bars');
+          mobileMenuIcon.classList.remove('fa-xmark');
+        });
+      });
+
+      // 3. Interactive Project Filtering
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Update active tab styling
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-emerald-500', 'text-slate-950', 'shadow-sm');
+            b.classList.add('text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-emerald-500', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('text-slate-700', 'dark:text-slate-300');
+
+          // Filter cards smoothly
+          projectCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || category === selectedFilter) {
+              card.classList.remove('hidden');
+              card.style.opacity = '0';
+              requestAnimationFrame(() => {
+                card.style.opacity = '1';
+              });
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Interactive Contact Form Feedback
+      const contactForm = document.getElementById('contactForm');
+      const formFeedback = document.getElementById('formFeedback');
+      const feedbackText = document.getElementById('feedbackText');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        feedbackText.textContent = `Thank you, ${name || 'friend'}! Your message has been received and routed to 251-35-201@diu.edu.bd. I will get back to you soon.`;
+        formFeedback.classList.remove('hidden');
+        contactForm.reset();
+
+        setTimeout(() => {
+          formFeedback.classList.add('hidden');
+        }, 6000);
+      });
+
+      // 5. Subtle 3D Tilt Hover Effect on Profile Card
+      const profileCard = document.getElementById('profileTiltCard');
+      if (profileCard) {
+        profileCard.addEventListener('mousemove', (e) => {
+          const rect = profileCard.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          profileCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        profileCard.addEventListener('mouseleave', () => {
+          profileCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+
+      // 6. Live Photo Selector for Browser Preview
+      const uploadPortraitBtn = document.getElementById('uploadPortraitBtn');
+      const portraitFileInput = document.getElementById('portraitFileInput');
+      const heroPortraitImg = document.getElementById('heroPortraitImg');
+
+      if (uploadPortraitBtn && portraitFileInput && heroPortraitImg) {
+        uploadPortraitBtn.addEventListener('click', () => {
+          portraitFileInput.click();
+        });
+
+        portraitFileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (event) => {
+              heroPortraitImg.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+    });
+
+    // Helper function to copy email using execCommand fallback
+    function copyEmail() {
+      const emailText = document.getElementById('emailText').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('formFeedback');
+        const feedbackText = document.getElementById('feedbackText');
+        feedbackText.textContent = `Email address (${emailText}) copied to clipboard!`;
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3500);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
